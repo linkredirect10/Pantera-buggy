@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e83289">
+<meta name="description" content="Passeios de buggy em Maragogi com a Pantera Buggy.">
+<title>Pantera Buggy | Maragogi</title>
+
+<style>
+:root {
+  --pink: #e83289;
+  --pink-light: #ff78ad;
+  --dark: #26202a;
+  --muted: #716875;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: var(--dark);
+  background:
+    radial-gradient(circle at 15% 0%, #ffd6e8, transparent 34%),
+    linear-gradient(155deg, #fff8fc, #ffe8f2 55%, #fff);
+}
+
+main {
+  width: min(100% - 32px, 440px);
+  margin: auto;
+  padding: 34px 0 28px;
+  text-align: center;
+}
+
+.logo {
+  width: min(74vw, 260px);
+  aspect-ratio: 1;
+  object-fit: contain;
+  border-radius: 50%;
+  filter: drop-shadow(0 12px 24px #c51c6730);
+}
+
+h1 {
+  font-size: 2rem;
+  margin: 18px 0 8px;
+}
+
+.tag {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.55;
+  margin: 0 auto 24px;
+}
+
+.links {
+  display: grid;
+  gap: 12px;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 58px;
+  padding: 15px 18px;
+  border-radius: 17px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 8px 18px #9e20501a;
+  border: 0;
+}
+
+.primary {
+  background: linear-gradient(110deg, var(--pink), #f0529c);
+  color: white;
+}
+
+.light {
+  background: white;
+  color: #a91c5d;
+  border: 1px solid #f5c5dc;
+}
+
+.ico {
+  font-size: 1.25rem;
+}
+
+.note {
+  font-size: .82rem;
+  color: #8b7b86;
+  margin-top: 23px;
+}
+
+.footer {
+  margin-top: 25px;
+  font-size: .78rem;
+  color: #9b8994;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translate(-50%, 20px);
+  opacity: 0;
+  background: #28202a;
+  color: white;
+  padding: 12px 17px;
+  border-radius: 999px;
+  transition: .2s;
+  pointer-events: none;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<img class="logo" src="logo.webp" alt="Logo Pantera Buggy">
+
+<h1>Pantera Buggy</h1>
+
+<p class="tag">
+Viva Maragogi de um jeito diferente!
+Aventura, diversão e paisagens incríveis em passeios de buggy pelo litoral.
+</p>
+
+<section class="links">
+
+<a class="btn primary"
+href="https://wa.me/558294030726"
+target="_blank" rel="noopener">
+<span class="ico">💬</span>
+Falar pelo WhatsApp
+</a>
+
+<a class="btn light"
+href="https://www.instagram.com/panterabuggy/"
+target="_blank" rel="noopener">
+<span class="ico">📸</span>
+Siga no Instagram
+</a>
+
+<a class="btn light"
+href="https://search.google.com/local/writereview?placeid=ChIJm6atnpr1AAcRAIwqm91AIpE&source=g.page.m.nd._&utm_source=gbp&laa=nmx-reviews-dialog"
+target="_blank" rel="noopener">
+<span class="ico">⭐</span>
+Avalie no Google
+</a>
+
+<button class="btn light" type="button" id="pix">
+<span class="ico">🔑</span>
+Copiar chave Pix
+</button>
+
+</section>
+
+<p class="note">
+Obrigado por escolher a Pantera Buggy! 💗
+</p>
+
+<div class="footer">
+© <span id="year"></span> Pantera Buggy · Maragogi
+</div>
+
+</main>
+
+<div class="toast" id="toast">
+Chave Pix copiada!
+</div>
+
+<script>
+const pixKey = '+558294030726';
+
+document.getElementById('pix').addEventListener('click', async () => {
+  const toast = document.getElementById('toast');
+
+  try {
+    await navigator.clipboard.writeText(pixKey);
+    toast.textContent = 'Chave Pix copiada!';
+  } catch (error) {
+    toast.textContent = 'Chave Pix: ' + pixKey;
+  }
+
+  toast.classList.add('show');
+
+  setTimeout(() => {
+    toast.classList.remove('show');
+  }, 2200);
+});
+
+document.getElementById('year').textContent =
+  new Date().getFullYear();
+</script>
+
+</body>
+</html>
